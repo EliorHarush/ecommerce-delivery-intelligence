@@ -121,3 +121,51 @@ for analyses that do not require weight information.
 All source records are preserved in the raw schema.
 Cleaning rules are applied downstream to maintain
 reproducibility and traceability.
+
+## Geographical Data Quality
+
+The geolocation dataset contains 1,000,163 observations
+across 19,015 ZIP code prefixes.
+
+### Coordinate Validation
+
+An approximate geographical bounding box was applied:
+
+- Latitude between -34 and 6 degrees.
+- Longitude between -74 and -28 degrees.
+
+This excluded 31 observations across 20 ZIP code prefixes.
+
+The bounding box provides a preliminary geographical
+plausibility check and does not guarantee that every
+remaining coordinate lies within Brazil.
+
+### Location Estimation
+
+Representative coordinates were calculated using the
+arithmetic mean of valid latitude and longitude observations
+within each ZIP code prefix and state combination.
+
+The resulting geographical coverage was:
+
+| Entity | Coverage |
+|---|---:|
+| Customers | 99.72% |
+| Sellers | 98.64% |
+| Orders with items | 98.90% |
+| Multi-seller order separation | 98.44% |
+
+### Distance Calculation
+
+Geographical distances were calculated using the Haversine
+formula with an assumed Earth radius of 6,371 km.
+
+These distances represent approximate great-circle
+distances between estimated geographical locations.
+Actual transportation routes may differ substantially.
+
+Orders with incomplete coordinates were retained, with
+affected distance features assigned NULL.
+
+Seller separation was calculated independently for
+multi-seller orders using unique seller pairs.
